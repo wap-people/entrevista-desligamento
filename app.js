@@ -748,7 +748,7 @@
   }
   function hit(t, re) { return re.test(t); }
   var BEN_VA = "Vale-alimentação (VA)", BEN_PS = "Plano de saúde", BEN_OD = "Plano odontológico", BEN_AR = "Alimentação / Refeitório", BEN_TR = "Transporte Fretado", BEN_AC = "Ajuda de custo",
-      BEN_NO = "Sem sugestões / Satisfeito com os benefícios", BEN_HO = "Home office", BEN_PSI = "Psicologia / Saúde mental (Zenklub)", BEN_MA = "Massagem", BEN_IN = "Banheiros / Infraestrutura",
+      BEN_NO = "Sem sugestões / Satisfeito com os benefícios", BEN_HO = "Home office", BEN_PSI = "Zenklub", BEN_MA = "Massagem", BEN_IN = "Banheiros / Infraestrutura",
       BEN_CA = "Plano de carreira", BEN_BE = "TotalPass", BEN_PR = "Premiação / Bônus / PLR", BEN_DE = "Desconto em produtos",
       BEN_NI = "Não respondeu / Não informado", BEN_OT = "(texto próprio)";
   // BEN_OT não aparece como linha: a resposta sem categoria vira uma linha com o próprio texto.
@@ -756,7 +756,7 @@
   var BEN_FIM = [BEN_NO, BEN_NI]; // vão para o fim da lista, em cinza
   // VA (cartão) e Alimentação / Refeitório (refeição no local) são benefícios diferentes: ficam separados nas duas perguntas.
   // Rótulos por pergunta (o que muda em "mais atendia") e versões curtas para o cartão do topo.
-  var BEN_ROT_ATENDE = {}; BEN_ROT_ATENDE[BEN_PSI] = "Zenklub (psicologia / saúde mental)";
+  var BEN_ROT_ATENDE = {}; // rótulo diferente em "mais atendia" (hoje nenhum)
   var BEN_CURTO = {}; BEN_CURTO[BEN_VA] = "Vale alimentação"; BEN_CURTO[BEN_AR] = "Refeitório"; BEN_CURTO[BEN_TR] = "Transporte fretado"; BEN_CURTO[BEN_OD] = "Odontológico";
   BEN_CURTO[BEN_PSI] = "Zenklub"; BEN_CURTO[BEN_IN] = "Infraestrutura";
   var BEN_CRIT = [
