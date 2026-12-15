@@ -499,3 +499,12 @@ footer { padding-block: 40px 56px; color: var(--muted); font-size: 13px; }
 .convite-prev { background: #FFFFFF; color: #1A1A1A; border: 1px solid var(--line); border-radius: 8px; padding: 16px; max-height: 360px; overflow: auto; }
 .convite-prev a { color: inherit; }
 .convite-prev a[style] { color: #FFFFFF; }
+
+/* Benefícios unificados: Sem sugestões, Não respondeu e Outros em cinza, no fim */
+.br.mut > span:first-child, .br.mut .n { color: var(--muted); }
+.br.mut .fl { background: var(--line-strong); }
+.ben-ot { margin: 0; padding-left: 1.2em; color: var(--muted); font-size: 14px; }
+.ben-crit { margin: 0; display: grid; grid-template-columns: minmax(0, 16rem) 1fr; gap: 6px 16px; font-size: 14px; }
+.ben-crit dt { font-weight: 600; }
+.ben-crit dd { margin: 0; color: var(--muted); }
+@media (max-width: 640px) { .ben-crit { grid-template-columns: 1fr; } .ben-crit dd { margin-bottom: 6px; } }
