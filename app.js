@@ -749,7 +749,7 @@
   function hit(t, re) { return re.test(t); }
   var BEN_VA = "Vale-alimentação (VA)", BEN_PS = "Plano de saúde", BEN_OD = "Plano odontológico", BEN_AR = "Alimentação / Refeitório", BEN_TR = "Transporte Fretado", BEN_AC = "Ajuda de custo",
       BEN_NO = "Sem sugestões / Satisfeito com os benefícios", BEN_HO = "Home office", BEN_PSI = "Zenklub", BEN_MA = "Massagem", BEN_IN = "Banheiros / Infraestrutura",
-      BEN_CA = "Plano de carreira", BEN_BE = "TotalPass", BEN_PR = "Premiação / Bônus / PLR", BEN_DE = "Desconto em produtos",
+      BEN_CA = "Plano de carreira", BEN_BE = "TotalPass", BEN_PR = "Premiação / Bônus", BEN_DE = "Desconto em produtos",
       BEN_NI = "Não respondeu / Não informado", BEN_OT = "(texto próprio)";
   // BEN_OT não aparece como linha: a resposta sem categoria vira uma linha com o próprio texto.
   var BEN_ORDER = [BEN_VA, BEN_PS, BEN_OD, BEN_AR, BEN_TR, BEN_AC, BEN_HO, BEN_PSI, BEN_MA, BEN_BE, BEN_IN, BEN_CA, BEN_PR, BEN_DE, BEN_NO, BEN_NI];
@@ -772,7 +772,7 @@
     [BEN_IN, "Banheiros, vestiários, estacionamento, ar-condicionado e infraestrutura."],
     [BEN_BE, "TotalPass, Total Pass."],
     [BEN_CA, "Plano de carreira, plano de cargos e plano de desenvolvimento."],
-    [BEN_PR, "Premiação, prêmios, premiações trimestrais e anuais, bônus, bonificação e PLR / participação nos lucros."],
+    [BEN_PR, "Premiação, prêmios, premiações trimestrais e anuais, bônus e bonificação."],
     [BEN_DE, "Desconto em produtos e descontos para colaboradores."],
     [BEN_NO, "Nenhum, NA, nada, todos são bons ou ótimos, satisfeito, sem sugestões. Só quando a resposta não cita nenhum benefício."],
     [BEN_NI, "Não respondeu, não informou, não soube."],
@@ -784,7 +784,7 @@
     ps: compile(["plano", "planos", "mensalidade*", "coparticipacao", "reembolso*", "unimed", "rede credenciada", "saude", "convenio*", "medico*"]),
     od: compile(["odonto*", "dentista*", "dental", "dentario", "dentaluni", "dental uni", "uniodonto"]),
     be: compile(["totalpass", "total pass", "totalpas", "total pas"]),
-    pr: compile(["premiac*", "premio*", "bonus", "bonificac*", "plr", "ppr", "participacao nos lucros", "participacao nos resultados"]),
+    pr: compile(["premiac*", "premio*", "bonus", "bonificac*"]),
     de: compile(["desconto*"]),
     tr: compile(["transporte*", "fretado*", "rota", "rotas", "vt", "onibus"]),
     ac: compile(["ajuda de custo", "ajuda de custos", "combustivel", "gasolina"]),
