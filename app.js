@@ -749,7 +749,7 @@
   function hit(t, re) { return re.test(t); }
   var BEN_VA = "Vale-alimentação (VA)", BEN_PS = "Plano de saúde", BEN_OD = "Plano odontológico", BEN_AR = "Alimentação / Refeitório", BEN_TR = "Transporte Fretado", BEN_AC = "Ajuda de custo",
       BEN_NO = "Sem sugestões / Satisfeito com os benefícios", BEN_HO = "Home office", BEN_PSI = "Psicologia / Saúde mental (Zenklub)", BEN_MA = "Massagem", BEN_IN = "Banheiros / Infraestrutura",
-      BEN_CA = "Plano de carreira", BEN_BE = "Academia / Bem-estar (Totalpass, Gympass)", BEN_PR = "Premiação / Bônus / PLR", BEN_DE = "Desconto em produtos",
+      BEN_CA = "Plano de carreira", BEN_BE = "TotalPass", BEN_PR = "Premiação / Bônus / PLR", BEN_DE = "Desconto em produtos",
       BEN_NI = "Não respondeu / Não informado", BEN_OT = "(texto próprio)";
   // BEN_OT não aparece como linha: a resposta sem categoria vira uma linha com o próprio texto.
   var BEN_ORDER = [BEN_VA, BEN_PS, BEN_OD, BEN_AR, BEN_TR, BEN_AC, BEN_HO, BEN_PSI, BEN_MA, BEN_BE, BEN_IN, BEN_CA, BEN_PR, BEN_DE, BEN_NO, BEN_NI];
@@ -770,7 +770,7 @@
     [BEN_PSI, "Zenklub, Zen Klub, terapia, psicólogo, psicologia e saúde mental."],
     [BEN_MA, "Massagem, quick massage e ginástica laboral."],
     [BEN_IN, "Banheiros, vestiários, estacionamento, ar-condicionado e infraestrutura."],
-    [BEN_BE, "Totalpass, Gympass, Wellhub e academia."],
+    [BEN_BE, "TotalPass, Total Pass."],
     [BEN_CA, "Plano de carreira, plano de cargos e plano de desenvolvimento."],
     [BEN_PR, "Premiação, prêmios, premiações trimestrais e anuais, bônus, bonificação e PLR / participação nos lucros."],
     [BEN_DE, "Desconto em produtos e descontos para colaboradores."],
@@ -783,7 +783,7 @@
     ar: compile(["no local", "na empresa", "refeitorio*", "menu", "cardapio*", "opcao de escolha", "opcoes de escolha", "comida", "restaurante", "almoco", "marmita*", "cesta*"]),
     ps: compile(["plano", "planos", "mensalidade*", "coparticipacao", "reembolso*", "unimed", "rede credenciada", "saude", "convenio*", "medico*"]),
     od: compile(["odonto*", "dentista*", "dental", "dentario", "dentaluni", "dental uni", "uniodonto"]),
-    be: compile(["totalpass", "total pass", "gympass", "gym pass", "wellhub", "academia*"]),
+    be: compile(["totalpass", "total pass", "totalpas", "total pas"]),
     pr: compile(["premiac*", "premio*", "bonus", "bonificac*", "plr", "ppr", "participacao nos lucros", "participacao nos resultados"]),
     de: compile(["desconto*"]),
     tr: compile(["transporte*", "fretado*", "rota", "rotas", "vt", "onibus"]),
