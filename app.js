@@ -747,37 +747,47 @@
     }).join("|") + ") ");
   }
   function hit(t, re) { return re.test(t); }
-  var BEN_VA = "Vale-alimentação (VA)", BEN_PS = "Plano de saúde", BEN_OD = "Plano odontológico", BEN_AR = "Alimentação / Refeitório", BEN_TR = "Transporte / Fretado / Ajuda de custo",
+  var BEN_VA = "Vale-alimentação (VA)", BEN_PS = "Plano de saúde", BEN_OD = "Plano odontológico", BEN_AR = "Alimentação / Refeitório", BEN_TR = "Transporte Fretado", BEN_AC = "Ajuda de custo",
       BEN_NO = "Sem sugestões / Satisfeito com os benefícios", BEN_HO = "Home office", BEN_PSI = "Psicologia / Saúde mental (Zenklub)", BEN_MA = "Massagem", BEN_IN = "Banheiros / Infraestrutura",
-      BEN_CA = "Plano de carreira", BEN_NI = "Não respondeu / Não informado", BEN_OT = "Outros (sem categoria)";
-  var BEN_ORDER = [BEN_VA, BEN_PS, BEN_OD, BEN_AR, BEN_TR, BEN_HO, BEN_PSI, BEN_MA, BEN_IN, BEN_CA, BEN_NO, BEN_NI, BEN_OT];
-  var BEN_FIM = [BEN_NO, BEN_NI, BEN_OT]; // vão para o fim da lista, em cinza
+      BEN_CA = "Plano de carreira", BEN_BE = "Academia / Bem-estar (Totalpass, Gympass)", BEN_PR = "Premiação / Bônus / PLR", BEN_DE = "Desconto em produtos",
+      BEN_NI = "Não respondeu / Não informado", BEN_OT = "(texto próprio)";
+  // BEN_OT não aparece como linha: a resposta sem categoria vira uma linha com o próprio texto.
+  var BEN_ORDER = [BEN_VA, BEN_PS, BEN_OD, BEN_AR, BEN_TR, BEN_AC, BEN_HO, BEN_PSI, BEN_MA, BEN_BE, BEN_IN, BEN_CA, BEN_PR, BEN_DE, BEN_NO, BEN_NI];
+  var BEN_FIM = [BEN_NO, BEN_NI]; // vão para o fim da lista, em cinza
   // VA (cartão) e Alimentação / Refeitório (refeição no local) são benefícios diferentes: ficam separados nas duas perguntas.
   // Rótulos por pergunta (o que muda em "mais atendia") e versões curtas para o cartão do topo.
   var BEN_ROT_ATENDE = {}; BEN_ROT_ATENDE[BEN_PSI] = "Zenklub (psicologia / saúde mental)";
-  var BEN_CURTO = {}; BEN_CURTO[BEN_VA] = "Vale alimentação"; BEN_CURTO[BEN_AR] = "Refeitório"; BEN_CURTO[BEN_TR] = "Fretado / transporte"; BEN_CURTO[BEN_OD] = "Odontológico";
+  var BEN_CURTO = {}; BEN_CURTO[BEN_VA] = "Vale alimentação"; BEN_CURTO[BEN_AR] = "Refeitório"; BEN_CURTO[BEN_TR] = "Transporte fretado"; BEN_CURTO[BEN_OD] = "Odontológico";
   BEN_CURTO[BEN_PSI] = "Zenklub"; BEN_CURTO[BEN_IN] = "Infraestrutura";
   var BEN_CRIT = [
     [BEN_VA, "Vale alimentação, VA, VR, vale refeição, ticket, aumento do valor, valor baixo e “alimentação” ou “refeição” sem indicar o local."],
     [BEN_PS, "Plano de saúde, convênio, Unimed, mensalidade, ausência de mensalidade, coparticipação, reembolso, rede credenciada e qualidade do atendimento. Não inclui plano odontológico nem plano de carreira."],
-    [BEN_OD, "Odontológico, plano odontológico, plano dental, dentista e melhoria do benefício."],
+    [BEN_OD, "Odontológico, plano odontológico, plano dental, dentista, Dentaluni, OdontoPrev, Uniodonto e melhoria do benefício."],
     [BEN_AR, "Alimentação no local, refeição na empresa, refeitório, menu, cardápio, opções de escolha, almoço, comida, marmita e cesta básica."],
-    [BEN_TR, "Fretado, ônibus, melhoria de rota, gestão do fretado, vale transporte, combustível e ajuda de custo."],
+    [BEN_TR, "Fretado, ônibus, melhoria de rota, gestão do fretado, transporte, vale transporte e VT."],
+    [BEN_AC, "Ajuda de custo, auxílio combustível e combustível."],
     [BEN_HO, "Home office, trabalho remoto ou híbrido."],
     [BEN_PSI, "Zenklub, Zen Klub, terapia, psicólogo, psicologia e saúde mental."],
     [BEN_MA, "Massagem, quick massage e ginástica laboral."],
     [BEN_IN, "Banheiros, vestiários, estacionamento, ar-condicionado e infraestrutura."],
+    [BEN_BE, "Totalpass, Gympass, Wellhub e academia."],
     [BEN_CA, "Plano de carreira, plano de cargos e plano de desenvolvimento."],
+    [BEN_PR, "Premiação, prêmios, premiações trimestrais e anuais, bônus, bonificação e PLR / participação nos lucros."],
+    [BEN_DE, "Desconto em produtos e descontos para colaboradores."],
     [BEN_NO, "Nenhum, NA, nada, todos são bons ou ótimos, satisfeito, sem sugestões. Só quando a resposta não cita nenhum benefício."],
     [BEN_NI, "Não respondeu, não informou, não soube."],
-    [BEN_OT, "Respostas que não se encaixam nas categorias acima; aparecem com o texto original."]
+    ["Demais respostas", "O que não se encaixa nas categorias acima aparece como linha própria, com o texto digitado (grafias diferentes da mesma resposta contam juntas)."]
   ];
   var BEN_R = {
     va: compile(["va", "vr", "v a", "v r", "vale", "vales", "vale alimentacao", "vale refeicao", "ticket*", "tiket*", "cartao alimentacao", "cartao refeicao", "auxilio alimentacao", "auxilio refeicao"]),
     ar: compile(["no local", "na empresa", "refeitorio*", "menu", "cardapio*", "opcao de escolha", "opcoes de escolha", "comida", "restaurante", "almoco", "marmita*", "cesta*"]),
     ps: compile(["plano", "planos", "mensalidade*", "coparticipacao", "reembolso*", "unimed", "rede credenciada", "saude", "convenio*", "medico*"]),
-    od: compile(["odonto*", "dentista*", "dental", "dentario"]),
-    tr: compile(["transporte*", "fretado*", "rota", "rotas", "ajuda de custo", "vt", "onibus", "combustivel"]),
+    od: compile(["odonto*", "dentista*", "dental", "dentario", "dentaluni", "dental uni", "uniodonto"]),
+    be: compile(["totalpass", "total pass", "gympass", "gym pass", "wellhub", "academia*"]),
+    pr: compile(["premiac*", "premio*", "bonus", "bonificac*", "plr", "ppr", "participacao nos lucros", "participacao nos resultados"]),
+    de: compile(["desconto*"]),
+    tr: compile(["transporte*", "fretado*", "rota", "rotas", "vt", "onibus"]),
+    ac: compile(["ajuda de custo", "ajuda de custos", "combustivel", "gasolina"]),
     ho: compile(["home office", "homeoffice", "remoto", "hibrido", "teletrabalho"]),
     psi: compile(["psicologia", "psicologo*", "psicologa*", "terapia*", "terapeuta*", "zenklub", "zen klub", "zenclub", "zen club"]),
     ma: compile(["massagem", "massagens", "ginastica laboral", "quick massage"]),
@@ -792,7 +802,8 @@
     var t = norm(raw)
       .replace(/ (planos?|convenios?) (de )?(odontologicos?|odonto|dental|dentario) /g, " odontologico ")
       .replace(/ saude mental /g, " psicologia ")
-      .replace(/ (vale|auxilio) (transporte|combustivel) /g, " transporte ")
+      .replace(/ (vale|auxilio) transporte /g, " transporte ")
+      .replace(/ (vale|auxilio) (combustivel|gasolina) /g, " combustivel ")
       .replace(/ planos? de (carreira|cargos?( e salarios)?|desenvolvimento) /g, " carreira ");
     if (t === " ") return [];
     if (hit(t, BEN_R.ni)) return [BEN_NI];
@@ -803,39 +814,45 @@
     if (hit(t, BEN_R.od)) out.push(BEN_OD);
     if (ar) out.push(BEN_AR);
     if (hit(t, BEN_R.tr)) out.push(BEN_TR);
+    if (hit(t, BEN_R.ac)) out.push(BEN_AC);
     if (hit(t, BEN_R.ho)) out.push(BEN_HO);
     if (hit(t, BEN_R.psi)) out.push(BEN_PSI);
     if (hit(t, BEN_R.ma)) out.push(BEN_MA);
+    if (hit(t, BEN_R.be)) out.push(BEN_BE);
     if (hit(t, BEN_R.inf)) out.push(BEN_IN);
     if (hit(t, BEN_R.ca)) out.push(BEN_CA);
+    if (hit(t, BEN_R.pr)) out.push(BEN_PR);
+    if (hit(t, BEN_R.de)) out.push(BEN_DE);
     if (out.length) return out; // citou um benefício: o "nenhum / todos bons" da mesma frase não tira a citação
     return hit(t, BEN_R.no) ? [BEN_NO] : [BEN_OT];
   }
   // Categorias de uma resposta, já com os rótulos da pergunta (key = "beneficioMelhor" ou "beneficioMelhoria").
+  // Sem categoria: devolve o próprio texto (padronizado), que vira uma linha como as demais.
   function benefCatsQ(raw, key) {
     var cs = benefCats(raw);
+    if (cs[0] === BEN_OT) return [sentence(String(raw).trim().replace(/[.;,!]+$/, ""))];
     if (key !== "beneficioMelhor") return cs;
     return cs.map(function (c) { return BEN_ROT_ATENDE[c] || c; });
   }
   function benefFim(c) { return BEN_FIM.indexOf(c) >= 0; }
-  function benefIdx(c) { var i = BEN_ORDER.indexOf(c); if (i < 0) i = BEN_ORDER.indexOf(Object.keys(BEN_ROT_ATENDE).filter(function (k) { return BEN_ROT_ATENDE[k] === c; })[0]); return i; }
-  // Tabela da pergunta: base = respostas preenchidas; items ordenados por quantidade, com Sem sugestões,
-  // Não respondeu e Outros no fim; outros = textos originais que não entraram em categoria.
+  function benefIdx(c) {
+    var i = BEN_ORDER.indexOf(c); if (i < 0) i = BEN_ORDER.indexOf(Object.keys(BEN_ROT_ATENDE).filter(function (k) { return BEN_ROT_ATENDE[k] === c; })[0]);
+    return i < 0 ? 99 : i; // texto próprio: depois das categorias com a mesma quantidade
+  }
+  // Tabela da pergunta: base = respostas preenchidas; items ordenados por quantidade (categorias e textos
+  // próprios juntos), com Sem sugestões e Não respondeu no fim, em cinza.
   function benefTable(list, key) {
     var rows = list.filter(function (x) { return x[key] && String(x[key]).trim(); });
-    var m = {}, outros = {};
+    var g = {};
     rows.forEach(function (x) {
-      var cs = benefCatsQ(x[key], key);
-      cs.forEach(function (c) { m[c] = (m[c] || 0) + 1; });
-      if (cs[0] === BEN_OT) { var k = fold(x[key]); outros[k] = outros[k] || { names: {}, n: 0 }; outros[k].n++; outros[k].names[String(x[key]).trim()] = (outros[k].names[String(x[key]).trim()] || 0) + 1; }
+      benefCatsQ(x[key], key).forEach(function (c) { var k = fold(c); g[k] = g[k] || { names: {}, n: 0 }; g[k].n++; g[k].names[c] = (g[k].names[c] || 0) + 1; });
     });
-    var items = Object.keys(m).map(function (c) { return { label: c, n: m[c], fim: benefFim(c) }; }).sort(function (a, b) {
-      return (a.fim - b.fim) || (a.fim ? benefIdx(a.label) - benefIdx(b.label) : 0) || (b.n - a.n) || (benefIdx(a.label) - benefIdx(b.label));
+    var items = Object.keys(g).map(function (k) { var c = niceName(g[k].names); return { label: c, n: g[k].n, fim: benefFim(c) }; }).sort(function (a, b) {
+      return (a.fim - b.fim) || (a.fim ? benefIdx(a.label) - benefIdx(b.label) : 0) || (b.n - a.n) || (benefIdx(a.label) - benefIdx(b.label)) || a.label.localeCompare(b.label, "pt-BR");
     });
-    var ol = Object.keys(outros).map(function (k) { return { t: sentence(niceName(outros[k].names)), n: outros[k].n }; }).sort(function (a, b) { return b.n - a.n || a.t.localeCompare(b.t, "pt-BR"); });
-    return { n: rows.length, items: items, outros: ol };
+    return { n: rows.length, items: items };
   }
-  // Categoria mais citada que não seja Sem sugestões / Não respondeu / Outros.
+  // Mais citada que não seja Sem sugestões / Não respondeu.
   function benefTop(tb) { return tb.items.filter(function (it) { return !it.fim; })[0]; }
   function pctBr(a, b) { return b ? (Math.round(a / b * 1000) / 10).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%" : "-"; }
   var BEN_AVISO = "Respostas abertas agrupadas em categorias (critérios abaixo). Uma resposta pode citar mais de um benefício e conta em cada um; por isso a soma passa de 100%.";
@@ -843,17 +860,13 @@
     var tb = benefTable(list, key);
     var box = chart(title, BEN_AVISO + " Base: " + tb.n + pl(tb.n, " resposta preenchida.", " respostas preenchidas.") + smallBase(tb.n));
     if (!tb.n) { box.appendChild(el("p", { class: "hint", text: "Sem respostas neste filtro." })); return box; }
-    var bk = "bars:" + id, lim = 8;
+    var bk = "bars:" + id, lim = 15;
     tb.items.slice(0, expanded[bk] ? 9999 : lim).forEach(function (it) {
       var p = Math.round((it.n / tb.n) * 1000) / 10;
       var fl = el("div", { class: "fl" }); grow(fl, "br:" + bk + ":" + it.label, "width", p + "%", "0%");
       box.appendChild(el("div", { class: "br" + (it.fim ? " mut" : "") }, [el("span", { text: it.label }), el("div", { class: "tr" }, [fl]), el("span", { class: "n", text: it.n + " (" + pctBr(it.n, tb.n) + ")" })]));
     });
     moreToggle(box, bk, tb.items.length, lim);
-    if (tb.outros.length) {
-      box.appendChild(el("p", { class: "hint", text: "Em “" + BEN_OT + "”, como digitado:", style: "margin:12px 0 4px" }));
-      box.appendChild(el("ul", { class: "ben-ot" }, tb.outros.map(function (o) { return el("li", { text: o.t + (o.n > 1 ? " (" + o.n + ")" : "") }); })));
-    }
     return box;
   }
   function benefCrit() {
@@ -1768,14 +1781,13 @@
     });
     return sheet(aoa, cols.map(function (c) { return Math.min(40, Math.max(12, c[1].length + 2)); }).concat([20]));
   }
-  // Benefícios: tabela de categorias das duas perguntas, textos em "Outros" e critérios.
+  // Benefícios: tabela de categorias das duas perguntas e critérios.
   function beneficiosSheet(rows) {
     var resp = rows.filter(isResp), aoa = [];
     [["beneficioMelhor", "Benefício que mais atendia"], ["beneficioMelhoria", "Benefício a melhorar"]].forEach(function (q) {
       var tb = benefTable(resp, q[0]);
       aoa.push([q[1], "Quantidade", "Base", "%"]);
       tb.items.forEach(function (it) { aoa.push([it.label, it.n, tb.n, pctBr(it.n, tb.n)]); });
-      tb.outros.forEach(function (o) { aoa.push(["   Outros, como digitado: " + o.t, o.n, tb.n, pctBr(o.n, tb.n)]); });
       aoa.push([]);
     });
     aoa.push(["Base = respostas preenchidas. Uma resposta pode citar mais de um benefício e conta em cada categoria; a soma passa de 100%."]);
