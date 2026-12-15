@@ -752,13 +752,11 @@
       BEN_CA = "Plano de carreira", BEN_NI = "Não respondeu / Não informado", BEN_OT = "Outros (sem categoria)";
   var BEN_ORDER = [BEN_VA, BEN_PS, BEN_OD, BEN_AR, BEN_TR, BEN_HO, BEN_PSI, BEN_MA, BEN_IN, BEN_CA, BEN_NO, BEN_NI, BEN_OT];
   var BEN_FIM = [BEN_NO, BEN_NI, BEN_OT]; // vão para o fim da lista, em cinza
-  // "Benefício que mais atendia": "Alimentação" e "Alimentação no local" numa linha só (pedido da People).
-  // Para separar VA e refeitório também nesse gráfico, trocar para false.
-  var BEN_JUNTA_ALIM_ATENDE = true, BEN_ALIM = "Alimentação (VA, ticket ou no local)";
+  // VA (cartão) e Alimentação / Refeitório (refeição no local) são benefícios diferentes: ficam separados nas duas perguntas.
   // Rótulos por pergunta (o que muda em "mais atendia") e versões curtas para o cartão do topo.
   var BEN_ROT_ATENDE = {}; BEN_ROT_ATENDE[BEN_PSI] = "Zenklub (psicologia / saúde mental)";
   var BEN_CURTO = {}; BEN_CURTO[BEN_VA] = "Vale alimentação"; BEN_CURTO[BEN_AR] = "Refeitório"; BEN_CURTO[BEN_TR] = "Fretado / transporte"; BEN_CURTO[BEN_OD] = "Odontológico";
-  BEN_CURTO[BEN_PSI] = "Zenklub"; BEN_CURTO[BEN_IN] = "Infraestrutura"; BEN_CURTO[BEN_ALIM] = "Alimentação";
+  BEN_CURTO[BEN_PSI] = "Zenklub"; BEN_CURTO[BEN_IN] = "Infraestrutura";
   var BEN_CRIT = [
     [BEN_VA, "Vale alimentação, VA, VR, vale refeição, ticket, aumento do valor, valor baixo e “alimentação” ou “refeição” sem indicar o local."],
     [BEN_PS, "Plano de saúde, convênio, Unimed, mensalidade, ausência de mensalidade, coparticipação, reembolso, rede credenciada e qualidade do atendimento. Não inclui plano odontológico nem plano de carreira."],
@@ -774,7 +772,6 @@
     [BEN_NI, "Não respondeu, não informou, não soube."],
     [BEN_OT, "Respostas que não se encaixam nas categorias acima; aparecem com o texto original."]
   ];
-  if (BEN_JUNTA_ALIM_ATENDE) BEN_CRIT.push([BEN_ALIM, "Só em “Benefício que mais atendia”: junta Vale-alimentação (VA) e Alimentação / Refeitório."]);
   var BEN_R = {
     va: compile(["va", "vr", "v a", "v r", "vale", "vales", "vale alimentacao", "vale refeicao", "ticket*", "tiket*", "cartao alimentacao", "cartao refeicao", "auxilio alimentacao", "auxilio refeicao"]),
     ar: compile(["no local", "na empresa", "refeitorio*", "menu", "cardapio*", "opcao de escolha", "opcoes de escolha", "comida", "restaurante", "almoco", "marmita*", "cesta*"]),
@@ -818,11 +815,10 @@
   function benefCatsQ(raw, key) {
     var cs = benefCats(raw);
     if (key !== "beneficioMelhor") return cs;
-    cs = cs.map(function (c) { return BEN_JUNTA_ALIM_ATENDE && (c === BEN_VA || c === BEN_AR) ? BEN_ALIM : (BEN_ROT_ATENDE[c] || c); });
-    return cs.filter(function (c, i) { return cs.indexOf(c) === i; });
+    return cs.map(function (c) { return BEN_ROT_ATENDE[c] || c; });
   }
   function benefFim(c) { return BEN_FIM.indexOf(c) >= 0; }
-  function benefIdx(c) { var i = BEN_ORDER.indexOf(c); if (i < 0) i = c === BEN_ALIM ? 0 : BEN_ORDER.indexOf(Object.keys(BEN_ROT_ATENDE).filter(function (k) { return BEN_ROT_ATENDE[k] === c; })[0]); return i; }
+  function benefIdx(c) { var i = BEN_ORDER.indexOf(c); if (i < 0) i = BEN_ORDER.indexOf(Object.keys(BEN_ROT_ATENDE).filter(function (k) { return BEN_ROT_ATENDE[k] === c; })[0]); return i; }
   // Tabela da pergunta: base = respostas preenchidas; items ordenados por quantidade, com Sem sugestões,
   // Não respondeu e Outros no fim; outros = textos originais que não entraram em categoria.
   function benefTable(list, key) {
