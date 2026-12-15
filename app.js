@@ -748,7 +748,7 @@
   }
   function hit(t, re) { return re.test(t); }
   var BEN_VA = "Vale-alimentação (VA)", BEN_PS = "Plano de saúde", BEN_OD = "Plano odontológico", BEN_AR = "Alimentação / Refeitório", BEN_TR = "Transporte Fretado", BEN_AC = "Ajuda de custo",
-      BEN_NO = "Sem sugestões / Satisfeito com os benefícios", BEN_HO = "Home office", BEN_PSI = "Zenklub", BEN_MA = "Massagem", BEN_IN = "Banheiros / Infraestrutura",
+      BEN_NO = "Sem sugestões / Satisfeito com os benefícios", BEN_HO = "Home office", BEN_PSI = "Zenklub", BEN_MA = "Massagem", BEN_IN = "Infraestrutura",
       BEN_CA = "Plano de carreira", BEN_BE = "TotalPass", BEN_PR = "Premiação / Bônus", BEN_DE = "Desconto em produtos",
       BEN_NI = "Não respondeu / Não informado", BEN_OT = "(texto próprio)";
   // BEN_OT não aparece como linha: a resposta sem categoria vira uma linha com o próprio texto.
@@ -769,7 +769,7 @@
     [BEN_HO, "Home office, trabalho remoto ou híbrido."],
     [BEN_PSI, "Zenklub, Zen Klub, terapia, psicólogo, psicologia e saúde mental."],
     [BEN_MA, "Massagem, quick massage e ginástica laboral."],
-    [BEN_IN, "Banheiros, vestiários, estacionamento, ar-condicionado e infraestrutura."],
+    [BEN_IN, "Banheiros, vestiários, estacionamento, ar-condicionado e infraestrutura. Clique em “Infraestrutura” no gráfico para ver o que foi citado."],
     [BEN_BE, "TotalPass, Total Pass."],
     [BEN_CA, "Plano de carreira, plano de cargos e plano de desenvolvimento."],
     [BEN_PR, "Premiação, prêmios, premiações trimestrais e anuais, bônus e bonificação."],
@@ -797,6 +797,8 @@
     ni: compile(["nao respondeu", "nao informou", "nao informado", "sem resposta", "nao soube", "nao sabe", "nao quis responder"])
   };
   // Resposta que é só "nenhum", "NA", "todos" etc. ("na" solto é preposição, então só vale sozinho).
+  // Detalhe mostrado ao clicar no nome da categoria (legenda pequena): o que as respostas citaram dentro dela.
+  var BEN_DET = {}; BEN_DET[BEN_IN] = [[compile(["banheiro*"]), "Banheiros"], [compile(["vestiario*"]), "Vestiários"], [compile(["estacionamento*"]), "Estacionamento"], [compile(["ar condicionado"]), "Ar-condicionado"]];
   var BEN_ONLY_NO = /^ (na|n a|nada|nenhum|nenhuma|nao|todos|sem sugestao|sem sugestoes|tudo bom|todos sao bons|todos sao otimos|nao tem nenhum|nao ha nenhum|nao tem nenhum para mencionar|nao tem nenhum beneficio para mencionar) $/;
   function benefCats(raw) {
     var t = norm(raw)
@@ -845,9 +847,15 @@
     var rows = list.filter(function (x) { return x[key] && String(x[key]).trim(); });
     var g = {};
     rows.forEach(function (x) {
-      benefCatsQ(x[key], key).forEach(function (c) { var k = fold(c); g[k] = g[k] || { names: {}, n: 0 }; g[k].n++; g[k].names[c] = (g[k].names[c] || 0) + 1; });
+      benefCatsQ(x[key], key).forEach(function (c) {
+        var k = fold(c); g[k] = g[k] || { names: {}, n: 0, det: {} }; g[k].n++; g[k].names[c] = (g[k].names[c] || 0) + 1;
+        (BEN_DET[c] || []).forEach(function (d) { if (hit(norm(x[key]), d[0])) g[k].det[d[1]] = (g[k].det[d[1]] || 0) + 1; });
+      });
     });
-    var items = Object.keys(g).map(function (k) { var c = niceName(g[k].names); return { label: c, n: g[k].n, fim: benefFim(c) }; }).sort(function (a, b) {
+    var items = Object.keys(g).map(function (k) {
+      var c = niceName(g[k].names), det = Object.keys(g[k].det).sort(function (a, b) { return g[k].det[b] - g[k].det[a]; });
+      return { label: c, n: g[k].n, fim: benefFim(c), det: det.map(function (d) { return d + (g[k].det[d] > 1 ? " (" + g[k].det[d] + ")" : ""); }) };
+    }).sort(function (a, b) {
       return (a.fim - b.fim) || (a.fim ? benefIdx(a.label) - benefIdx(b.label) : 0) || (b.n - a.n) || (benefIdx(a.label) - benefIdx(b.label)) || a.label.localeCompare(b.label, "pt-BR");
     });
     return { n: rows.length, items: items };
@@ -864,7 +872,15 @@
     tb.items.slice(0, expanded[bk] ? 9999 : lim).forEach(function (it) {
       var p = Math.round((it.n / tb.n) * 1000) / 10;
       var fl = el("div", { class: "fl" }); grow(fl, "br:" + bk + ":" + it.label, "width", p + "%", "0%");
-      box.appendChild(el("div", { class: "br" + (it.fim ? " mut" : "") }, [el("span", { text: it.label }), el("div", { class: "tr" }, [fl]), el("span", { class: "n", text: it.n + " (" + pctBr(it.n, tb.n) + ")" })]));
+      var nome = el("span", { text: it.label });
+      if (it.det.length) { // nome clicável: mostra, em legenda pequena, o que foi citado dentro da categoria
+        var dk = "det:" + bk + ":" + it.label, leg = el("small", { class: "ben-det", text: it.det.join(", ") });
+        var bt = el("button", { class: "ben-lbl", type: "button", "aria-expanded": String(!!expanded[dk]), text: it.label });
+        leg.hidden = !expanded[dk];
+        bt.addEventListener("click", function () { expanded[dk] = !expanded[dk]; leg.hidden = !expanded[dk]; bt.setAttribute("aria-expanded", String(expanded[dk])); });
+        nome = el("span", null, [bt, leg]);
+      }
+      box.appendChild(el("div", { class: "br" + (it.fim ? " mut" : "") }, [nome, el("div", { class: "tr" }, [fl]), el("span", { class: "n", text: it.n + " (" + pctBr(it.n, tb.n) + ")" })]));
     });
     moreToggle(box, bk, tb.items.length, lim);
     return box;
@@ -1786,14 +1802,14 @@
     var resp = rows.filter(isResp), aoa = [];
     [["beneficioMelhor", "Benefício que mais atendia"], ["beneficioMelhoria", "Benefício a melhorar"]].forEach(function (q) {
       var tb = benefTable(resp, q[0]);
-      aoa.push([q[1], "Quantidade", "Base", "%"]);
-      tb.items.forEach(function (it) { aoa.push([it.label, it.n, tb.n, pctBr(it.n, tb.n)]); });
+      aoa.push([q[1], "Quantidade", "Base", "%", "Citado"]);
+      tb.items.forEach(function (it) { aoa.push([it.label, it.n, tb.n, pctBr(it.n, tb.n), it.det.join(", ")]); });
       aoa.push([]);
     });
     aoa.push(["Base = respostas preenchidas. Uma resposta pode citar mais de um benefício e conta em cada categoria; a soma passa de 100%."]);
     aoa.push([]); aoa.push(["Critérios de agrupamento"]);
     BEN_CRIT.forEach(function (c) { aoa.push([c[0], c[1]]); });
-    return sheet(aoa, [48, 12, 8, 8]);
+    return sheet(aoa, [48, 12, 8, 8, 30]);
   }
   // Indicadores: quantidade, base e % de cada um, para total, voluntárias e involuntárias.
   function indicadoresSheet(rows) {
